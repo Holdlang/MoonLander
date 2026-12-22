@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+  <title id="title">Step 7: MoonLander result and separate project run</title>
+  <desc id="desc">A visual showing the generated project tree from MoonLander and, separately, the story produced by running the generated project with the start skill.</desc>
+  <style>
+    .bg{fill:#0b1020}.panel{fill:#111827;stroke:#26324a}.bar{fill:#172033}.card{fill:#0f172a;stroke:#24324a}.text{fill:#e5e7eb}.muted{fill:#94a3b8}.accent{fill:#7dd3fc}.green{fill:#86efac}.amber{fill:#fde68a}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  </style>
+  <rect class="bg" width="1000" height="760" rx="18"/>
+  <text x="44" y="54" class="mono" font-size="19" fill="#7dd3fc">Step 7 · MoonLander result + project run</text>
+  <text x="44" y="80" class="mono" font-size="14" fill="#94a3b8">MoonLander stops at the plan handoff · running the generated project produces the story</text>
+
+  <rect class="panel" x="44" y="106" width="420" height="610" rx="14"/>
+  <rect class="bar" x="44" y="106" width="420" height="38" rx="14"/>
+  <text x="64" y="131" class="mono" font-size="13" fill="#94a3b8">MoonLander output</text>
+  <text x="64" y="172" class="mono" font-size="13" fill="#e5e7eb">project/</text>
+  <text x="64" y="198" class="mono" font-size="12" fill="#86efac">  README.md</text>
+  <text x="64" y="222" class="mono" font-size="12" fill="#94a3b8">  .moonlander.json</text>
+  <text x="64" y="246" class="mono" font-size="12" fill="#86efac">  .omp/AGENTS.md</text>
+  <text x="64" y="270" class="mono" font-size="12" fill="#86efac">  .omp/RULES.md</text>
+  <text x="64" y="294" class="mono" font-size="12" fill="#86efac">  .omp/skills/</text>
+  <text x="84" y="314" class="mono" font-size="11" fill="#94a3b8">moonlander · catalog · start · maintenance · import-job</text>
+  <text x="64" y="338" class="mono" font-size="12" fill="#94a3b8">  jobs/Creative-Writing/Short-Novel.md</text>
+  <text x="64" y="362" class="mono" font-size="12" fill="#cbd5e1">  research.md</text>
+  <text x="64" y="386" class="mono" font-size="12" fill="#cbd5e1">  plan.md</text>
+  <text x="64" y="410" class="mono" font-size="12" fill="#cbd5e1">  comparison.md</text>
+  <text x="64" y="434" class="mono" font-size="12" fill="#cbd5e1">  merge-report.md</text>
+  <text x="64" y="458" class="mono" font-size="12" fill="#cbd5e1">  iterations/</text>
+  <text x="64" y="482" class="mono" font-size="12" fill="#94a3b8">    provider-agent-a.prompt.md · -b · -c</text>
+  <text x="64" y="506" class="mono" font-size="12" fill="#94a3b8">  scripts/</text>
+  <text x="64" y="530" class="mono" font-size="12" fill="#94a3b8">  logs/.gitkeep</text>
+  <text x="64" y="574" class="mono" font-size="12" fill="#86efac">After start: story.md (inline synopsis + open threads)</text>
+
+  <rect class="panel" x="492" y="106" width="464" height="610" rx="14"/>
+  <rect class="bar" x="492" y="106" width="464" height="38" rx="14"/>
+  <text x="512" y="131" class="mono" font-size="13" fill="#94a3b8">run generated project → story.md</text>
+  <text x="512" y="170" class="mono" font-size="15" fill="#fde68a"># The Raven</text>
+  <text x="512" y="204" class="mono" font-size="12" fill="#e5e7eb">November, 1928. The first frost had come</text>
+  <text x="512" y="226" class="mono" font-size="12" fill="#e5e7eb">to Hollowmere, and with it the raven.</text>
+  <text x="512" y="248" class="mono" font-size="12" fill="#e5e7eb">Silas Vane, retired schoolmaster, keeps</text>
+  <text x="512" y="270" class="mono" font-size="12" fill="#e5e7eb">the village death-ledger; the raven</text>
+  <text x="512" y="292" class="mono" font-size="12" fill="#e5e7eb">arrives shadowless and unblinking...</text>
+  <rect x="512" y="322" width="424" height="1" fill="#26324a"/>
+  <text x="512" y="354" class="mono" font-size="13" fill="#7dd3fc">500-word target · horror</text>
+  <text x="512" y="378" class="mono" font-size="13" fill="#7dd3fc">third-omniscient · Lovecraftian gothic</text>
+  <text x="512" y="410" class="mono" font-size="13" fill="#86efac">✓ research.md</text>
+  <text x="512" y="434" class="mono" font-size="13" fill="#86efac">✓ plan.md authoritative</text>
+  <text x="512" y="458" class="mono" font-size="13" fill="#86efac">✓ comparison.md + merge-report.md match plan</text>
+  <text x="512" y="482" class="mono" font-size="13" fill="#86efac">✓ inline synopsis + open threads</text>
+
+  <rect x="512" y="540" width="424" height="96" rx="10" fill="#0f2537" stroke="#7dd3fc"/>
+  <text x="532" y="570" class="mono" font-size="13" fill="#7dd3fc">Example files</text>
+  <text x="532" y="596" class="mono" font-size="12" fill="#cbd5e1">examples/the-raven/README.md</text>
+  <text x="532" y="618" class="mono" font-size="12" fill="#94a3b8">visual walkthrough + optional images/</text>
+</svg>

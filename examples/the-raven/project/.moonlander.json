@@ -1,0 +1,41 @@
+{
+  "moonlander_version": "0.0.1",
+  "project_name": "The Raven Example",
+  "project_slug": "the-raven-example",
+  "project_description": "A 500-word horror novel about a raven in the style of H. P. Lovecraft.",
+  "description_source": "text",
+  "agent": "omp",
+  "agent_output": ".omp/AGENTS.md",
+  "agent_supports_subagents": true,
+  "job": {
+    "category": "Creative-Writing",
+    "id": "short-novel",
+    "type": "Short-Novel",
+    "name": "Short Novel",
+    "ref": "Creative-Writing/Short-Novel",
+    "refs": [
+      "Creative-Writing/Short-Novel"
+    ],
+    "parents": []
+  },
+  "job_answers": {
+    "genre": "horror",
+    "length_words": "500",
+    "pov": "third-omniscient",
+    "tone": "Lovecraftian gothic horror"
+  },
+  "research": true,
+  "multi_model": {
+    "enabled": true,
+    "models": [
+      "provider/agent-a",
+      "provider/agent-b",
+      "provider/agent-c"
+    ],
+    "mode": "parallel"
+  },
+  "quiz": true,
+  "rules_file": ".omp/RULES.md",
+  "skills_dir": ".omp/skills",
+  "created_at": "2026-12-22"
+}

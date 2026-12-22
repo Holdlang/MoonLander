@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+  <title id="title">Step 6: generated project tree and planning handoff</title>
+  <desc id="desc">A tree of the generated Kanban project and the separate worker-agent implementation step.</desc>
+  <style>
+    .bg{fill:#0b1020}.panel{fill:#111827;stroke:#26324a}.bar{fill:#172033}.muted{fill:#94a3b8}.text{fill:#e5e7eb}.accent{fill:#7dd3fc}.green{fill:#86efac}.amber{fill:#fde68a}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  </style>
+  <rect class="bg" width="1000" height="760" rx="18"/>
+  <rect class="panel" x="40" y="32" width="920" height="696" rx="14"/>
+  <rect class="bar" x="40" y="32" width="920" height="42" rx="14"/>
+  <circle cx="66" cy="53" r="6" fill="#f87171"/>
+  <circle cx="88" cy="53" r="6" fill="#fde68a"/>
+  <circle cx="110" cy="53" r="6" fill="#86efac"/>
+  <text x="500" y="58" text-anchor="middle" class="mono" font-size="14" fill="#94a3b8">MoonLander · result · Kanban</text>
+
+  <text x="72" y="112" class="mono" font-size="17" fill="#7dd3fc">Step 6 · Generated project</text>
+  <rect x="72" y="128" width="856" height="1" fill="#26324a"/>
+
+  <text x="72" y="164" class="mono" font-size="13" fill="#e5e7eb">project/</text>
+  <text x="96" y="190" class="mono" font-size="13" fill="#cbd5e1">├─ README.md</text>
+  <text x="96" y="214" class="mono" font-size="13" fill="#cbd5e1">├─ .moonlander.json</text>
+  <text x="96" y="238" class="mono" font-size="13" fill="#cbd5e1">├─ .omp/AGENTS.md</text>
+  <text x="96" y="262" class="mono" font-size="13" fill="#cbd5e1">├─ .omp/RULES.md</text>
+  <text x="96" y="286" class="mono" font-size="13" fill="#cbd5e1">├─ .omp/skills/{moonlander,catalog,start,maintenance,import-job}</text>
+  <text x="96" y="310" class="mono" font-size="13" fill="#cbd5e1">├─ jobs/IT-Engineer/Rust-Developer.md</text>
+  <text x="96" y="334" class="mono" font-size="13" fill="#86efac">├─ research.md</text>
+  <text x="96" y="358" class="mono" font-size="13" fill="#86efac">├─ plan.md  (authoritative handoff)</text>
+  <text x="96" y="382" class="mono" font-size="13" fill="#86efac">├─ questions.md</text>
+  <text x="96" y="406" class="mono" font-size="13" fill="#cbd5e1">├─ scripts/{ml_common,ml_maintenance,ml_import_job}.py</text>
+  <text x="96" y="430" class="mono" font-size="13" fill="#cbd5e1">└─ logs/.gitkeep</text>
+
+  <rect x="72" y="486" width="856" height="172" rx="10" fill="#0f172a" stroke="#24324a"/>
+  <text x="92" y="518" class="mono" font-size="14" fill="#7dd3fc">Separate step: run the generated project</text>
+  <text x="92" y="546" class="mono" font-size="13" fill="#cbd5e1">Open project/ in OMP and type `start` (or `/skill:start`).</text>
+  <text x="92" y="572" class="mono" font-size="13" fill="#cbd5e1">The worker agent implements the Tauri/Leptos/Axum Rust app, Lean 4 formalization,</text>
+  <text x="92" y="596" class="mono" font-size="13" fill="#cbd5e1">tests, and local git repository described in plan.md.</text>
+  <text x="92" y="628" class="mono" font-size="12" fill="#94a3b8">MoonLander does not generate the application code or run builds/tests.</text>
+</svg>

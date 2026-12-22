@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">Step 1: invoke the moonlander skill</title>
+  <desc id="desc">A terminal showing the user asking the moonlander skill to create The Raven Example project.</desc>
+  <style>
+    .bg{fill:#0b1020}.panel{fill:#111827;stroke:#26324a}.bar{fill:#172033}.muted{fill:#94a3b8}.text{fill:#e5e7eb}.accent{fill:#7dd3fc}.green{fill:#86efac}.amber{fill:#fde68a}.red{fill:#f87171}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}.sans{font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+  </style>
+  <rect class="bg" width="1000" height="520" rx="18"/>
+  <rect class="panel" x="40" y="36" width="920" height="448" rx="14"/>
+  <rect class="bar" x="40" y="36" width="920" height="42" rx="14"/>
+  <circle cx="66" cy="57" r="6" fill="#f87171"/>
+  <circle cx="88" cy="57" r="6" fill="#fde68a"/>
+  <circle cx="110" cy="57" r="6" fill="#86efac"/>
+  <text x="500" y="62" text-anchor="middle" class="mono" font-size="14" fill="#94a3b8">MoonLander · OMP agent · The Raven Example</text>
+
+  <text x="72" y="116" class="mono" font-size="16" fill="#86efac">you</text>
+  <text x="72" y="144" class="mono" font-size="17" fill="#e5e7eb">Use the moonlander skill to create a project called</text>
+  <text x="72" y="170" class="mono" font-size="17" fill="#e5e7eb">"The Raven Example".</text>
+
+  <rect x="72" y="198" width="856" height="1" fill="#26324a"/>
+
+  <rect x="72" y="218" width="154" height="28" rx="14" fill="#0f2537" stroke="#7dd3fc"/>
+  <text x="149" y="237" text-anchor="middle" class="mono" font-size="13" fill="#7dd3fc">skill://moonlander</text>
+  <text x="244" y="237" class="mono" font-size="15" fill="#86efac">loaded</text>
+
+  <text x="72" y="282" class="mono" font-size="15" fill="#94a3b8">Collecting answers...</text>
+  <text x="72" y="316" class="mono" font-size="15" fill="#e5e7eb">1. Project name</text>
+  <text x="330" y="316" class="mono" font-size="15" fill="#fde68a">The Raven Example</text>
+  <text x="72" y="348" class="mono" font-size="15" fill="#e5e7eb">2. Description</text>
+  <text x="330" y="348" class="mono" font-size="15" fill="#fde68a">A 500-word horror novel ...</text>
+  <text x="72" y="380" class="mono" font-size="15" fill="#e5e7eb">3. Job type</text>
+  <text x="330" y="380" class="mono" font-size="14" fill="#fde68a">Creative-Writing/Short-Novel</text>
+  <text x="72" y="412" class="mono" font-size="15" fill="#e5e7eb">4. Agent template</text>
+  <text x="330" y="412" class="mono" font-size="15" fill="#fde68a">omp  (detected: OMP_AGENT_ID)</text>
+
+  <text x="72" y="458" class="mono" font-size="14" fill="#94a3b8">next: answer the remaining project and job questions</text>
+</svg>

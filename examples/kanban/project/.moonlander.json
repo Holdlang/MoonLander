@@ -1,0 +1,44 @@
+{
+  "moonlander_version": "0.0.1",
+  "project_name": "Kanban",
+  "project_slug": "kanban",
+  "project_description": "Simple to use but modern looking jira like Kanban board to manage the full software life cicle for agents and developers together.",
+  "description_source": "text",
+  "agent": "omp",
+  "agent_output": ".omp/AGENTS.md",
+  "agent_supports_subagents": true,
+  "job": {
+    "category": "IT-Engineer",
+    "id": "rust-developer",
+    "type": "Rust-Developer",
+    "name": "Rust Developer",
+    "ref": "IT-Engineer/Rust-Developer",
+    "refs": [
+      "IT-Engineer/Rust-Developer"
+    ],
+    "parents": [
+      "IT-Engineer/Software-Developer"
+    ],
+    "extensions": [
+      "Lean-Testing"
+    ]
+  },
+  "job_answers": {
+    "language": "rust",
+    "testing": "thorough",
+    "formal_verification": "yes",
+    "git_target": "local",
+    "rust_toolchain": "stable",
+    "extensions": "lean-testing"
+  },
+  "research": true,
+  "multi_model": {
+    "enabled": false,
+    "models": [],
+    "mode": null
+  },
+  "quiz": true,
+  "rules_file": ".omp/RULES.md",
+  "skills_dir": ".omp/skills",
+  "created_at": "2026-12-22"
+}

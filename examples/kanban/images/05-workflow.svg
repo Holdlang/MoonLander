@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img" aria-labelledby="title desc">
+  <title id="title">Step 5: research, draft plan, quiz, fold, handoff</title>
+  <desc id="desc">A flow diagram showing research to plan to quiz to folded plan and planning handoff.</desc>
+  <style>
+    .bg{fill:#0b1020}.panel{fill:#111827;stroke:#26324a}.bar{fill:#172033}.box{fill:#0f172a;stroke:#24324a}.muted{fill:#94a3b8}.text{fill:#e5e7eb}.accent{fill:#7dd3fc}.green{fill:#86efac}.amber{fill:#fde68a}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  </style>
+  <rect class="bg" width="1000" height="540" rx="18"/>
+  <rect class="panel" x="40" y="32" width="920" height="476" rx="14"/>
+  <rect class="bar" x="40" y="32" width="920" height="42" rx="14"/>
+  <circle cx="66" cy="53" r="6" fill="#f87171"/>
+  <circle cx="88" cy="53" r="6" fill="#fde68a"/>
+  <circle cx="110" cy="53" r="6" fill="#86efac"/>
+  <text x="500" y="58" text-anchor="middle" class="mono" font-size="14" fill="#94a3b8">MoonLander · planning workflow · Kanban</text>
+
+  <rect class="box" x="72" y="112" width="190" height="92" rx="10"/>
+  <text x="167" y="146" text-anchor="middle" class="mono" font-size="14" fill="#7dd3fc">research.md</text>
+  <text x="167" y="170" text-anchor="middle" class="mono" font-size="11" fill="#94a3b8">sources + assumptions</text>
+
+  <text x="282" y="160" class="mono" font-size="18" fill="#94a3b8">→</text>
+
+  <rect class="box" x="312" y="112" width="190" height="92" rx="10"/>
+  <text x="407" y="146" text-anchor="middle" class="mono" font-size="14" fill="#7dd3fc">plan.md</text>
+  <text x="407" y="170" text-anchor="middle" class="mono" font-size="11" fill="#94a3b8">Rust Developer draft</text>
+
+  <text x="522" y="160" class="mono" font-size="18" fill="#94a3b8">→</text>
+
+  <rect class="box" x="552" y="112" width="190" height="92" rx="10"/>
+  <text x="647" y="146" text-anchor="middle" class="mono" font-size="14" fill="#7dd3fc">questions.md</text>
+  <text x="647" y="170" text-anchor="middle" class="mono" font-size="11" fill="#94a3b8">in-depth quiz</text>
+
+  <text x="762" y="160" class="mono" font-size="18" fill="#94a3b8">→</text>
+
+  <rect class="box" x="792" y="112" width="136" height="92" rx="10"/>
+  <text x="860" y="146" text-anchor="middle" class="mono" font-size="14" fill="#86efac">plan.md</text>
+  <text x="860" y="170" text-anchor="middle" class="mono" font-size="11" fill="#94a3b8">quiz folded in</text>
+
+  <rect x="72" y="246" width="856" height="120" rx="10" fill="#0f172a" stroke="#24324a"/>
+  <text x="92" y="278" class="mono" font-size="14" fill="#7dd3fc">Quiz decisions folded into plan.md</text>
+  <text x="92" y="304" class="mono" font-size="12" fill="#cbd5e1">Tauri desktop app · REST API + Rust CLI + MCP server (stdio) · branch/worktree metadata + handoff evidence</text>
+  <text x="92" y="328" class="mono" font-size="12" fill="#cbd5e1">configurable approval policy (default agent-authored) · single local user, multiple boards · Leptos + Tailwind</text>
+  <text x="92" y="352" class="mono" font-size="12" fill="#cbd5e1">Lean 4 formalization: all six invariants in plan.md §3</text>
+
+  <rect x="72" y="398" width="856" height="72" rx="10" fill="#0f172a" stroke="#24324a"/>
+  <text x="92" y="428" class="mono" font-size="14" fill="#86efac">MoonLander planning handoff</text>
+  <text x="92" y="452" class="mono" font-size="12" fill="#94a3b8">No application code, dependency installs, builds, or git init are performed by MoonLander.</text>
+</svg>

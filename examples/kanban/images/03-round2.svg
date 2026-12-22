@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+  <title id="title">Step 3: Round 2 job-specific questions</title>
+  <desc id="desc">A visual prompt layout showing only the Rust Developer questions and selected answers.</desc>
+  <style>
+    .bg{fill:#0b1020}.panel{fill:#111827;stroke:#26324a}.bar{fill:#172033}.row{fill:#0f172a;stroke:#24324a}.muted{fill:#94a3b8}.text{fill:#e5e7eb}.accent{fill:#7dd3fc}.green{fill:#86efac}.amber{fill:#fde68a}.red{fill:#fca5a5}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  </style>
+  <rect class="bg" width="1000" height="760" rx="18"/>
+  <rect class="panel" x="40" y="32" width="920" height="696" rx="14"/>
+  <rect class="bar" x="40" y="32" width="920" height="42" rx="14"/>
+  <circle cx="66" cy="53" r="6" fill="#f87171"/>
+  <circle cx="88" cy="53" r="6" fill="#fde68a"/>
+  <circle cx="110" cy="53" r="6" fill="#86efac"/>
+  <text x="500" y="58" text-anchor="middle" class="mono" font-size="14" fill="#94a3b8">MoonLander · Collect answers · Round 2 · Kanban</text>
+  <text x="72" y="112" class="mono" font-size="17" fill="#7dd3fc">Round 2 · Only the selected job's questions</text>
+  <text x="72" y="136" class="mono" font-size="12" fill="#94a3b8">source: moonlander list questions --job IT-Engineer/Rust-Developer</text>
+  <rect x="72" y="150" width="856" height="1" fill="#26324a"/>
+
+  <rect class="row" x="72" y="170" width="410" height="50" rx="10"/>
+  <text x="92" y="201" class="mono" font-size="15" fill="#94a3b8">Research</text>
+  <text x="260" y="201" class="mono" font-size="16" fill="#86efac">yes</text>
+
+  <rect class="row" x="518" y="170" width="410" height="50" rx="10"/>
+  <text x="538" y="201" class="mono" font-size="15" fill="#94a3b8">In-depth quiz</text>
+  <text x="720" y="201" class="mono" font-size="16" fill="#86efac">yes</text>
+
+  <rect class="row" x="72" y="232" width="856" height="58" rx="10"/>
+  <text x="92" y="256" class="mono" font-size="15" fill="#94a3b8">extensions</text>
+  <text x="300" y="256" class="mono" font-size="12" fill="#cbd5e1">multi-select: [ ] no-testing   [x] lean-testing</text>
+  <text x="300" y="276" class="mono" font-size="12" fill="#86efac">lean-testing selected → Lean-Testing steps + formal_verification=yes preset</text>
+
+  <rect class="row" x="72" y="302" width="410" height="50" rx="10"/>
+  <text x="92" y="333" class="mono" font-size="15" fill="#94a3b8">testing</text>
+  <text x="250" y="333" class="mono" font-size="16" fill="#fde68a">thorough</text>
+
+  <rect class="row" x="518" y="302" width="410" height="50" rx="10"/>
+  <text x="538" y="333" class="mono" font-size="15" fill="#94a3b8">git_target</text>
+  <text x="700" y="333" class="mono" font-size="16" fill="#fde68a">local</text>
+
+  <rect class="row" x="72" y="364" width="410" height="50" rx="10"/>
+  <text x="92" y="395" class="mono" font-size="15" fill="#94a3b8">rust_toolchain</text>
+  <text x="300" y="395" class="mono" font-size="16" fill="#fde68a">stable</text>
+
+  <rect class="row" x="518" y="364" width="410" height="50" rx="10"/>
+  <text x="538" y="395" class="mono" font-size="15" fill="#94a3b8">language</text>
+  <text x="700" y="395" class="mono" font-size="16" fill="#94a3b8">rust (preset)</text>
+
+  <rect x="72" y="444" width="856" height="104" rx="10" fill="#0f172a" stroke="#24324a"/>
+  <text x="92" y="472" class="mono" font-size="14" fill="#7dd3fc">Skipped because preset by the selected job/extension</text>
+  <text x="92" y="500" class="mono" font-size="13" fill="#cbd5e1">language = rust (Rust-Developer preset)</text>
+  <text x="92" y="524" class="mono" font-size="13" fill="#cbd5e1">formal_verification = yes (Lean-Testing preset)</text>
+
+  <text x="72" y="592" class="mono" font-size="13" fill="#94a3b8">No Web-Frontend questions (framework, styling) are shown: the selected job is Rust-Developer.</text>
+  <text x="72" y="618" class="mono" font-size="13" fill="#94a3b8">testing is asked because No-Testing was not selected.</text>
+  <text x="72" y="660" class="mono" font-size="12" fill="#94a3b8">Answers are stored in .moonlander.json → job_answers and merged into jobs/IT-Engineer/Rust-Developer.md</text>
+</svg>

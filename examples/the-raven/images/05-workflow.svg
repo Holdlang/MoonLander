@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-labelledby="title desc">
+  <title id="title">Step 5: the MoonLander planning workflow</title>
+  <desc id="desc">A visual flow from research through base plan, parallel agents, merge, quiz, and plan handoff. MoonLander stops at the handoff; running the generated project produces the story.</desc>
+  <style>
+    .bg{fill:#0b1020}.box{fill:#111827;stroke:#26324a}.box2{fill:#0f172a;stroke:#24324a}.text{fill:#e5e7eb}.muted{fill:#94a3b8}.accent{fill:#7dd3fc}.green{fill:#86efac}.amber{fill:#fde68a}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  </style>
+  <rect class="bg" width="1000" height="520" rx="18"/>
+  <text x="50" y="56" class="mono" font-size="19" fill="#7dd3fc">Step 5 · The skill workflow</text>
+  <text x="50" y="82" class="mono" font-size="14" fill="#94a3b8">one project directory · three agents contribute to the same plan</text>
+
+  <rect class="box" x="50" y="120" width="180" height="92" rx="12"/>
+  <text x="140" y="156" text-anchor="middle" class="mono" font-size="15" fill="#e5e7eb">Research</text>
+  <text x="140" y="180" text-anchor="middle" class="mono" font-size="12" fill="#94a3b8">web_search / read</text>
+  <text x="140" y="198" text-anchor="middle" class="mono" font-size="12" fill="#86efac">research.md</text>
+
+  <path d="M230 166 H280" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect class="box" x="286" y="120" width="180" height="92" rx="12"/>
+  <text x="376" y="156" text-anchor="middle" class="mono" font-size="15" fill="#e5e7eb">Base draft</text>
+  <text x="376" y="180" text-anchor="middle" class="mono" font-size="12" fill="#94a3b8">primary agent</text>
+  <text x="376" y="198" text-anchor="middle" class="mono" font-size="12" fill="#86efac">plan.md</text>
+
+  <path d="M466 166 H516" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect class="box" x="522" y="120" width="200" height="92" rx="12"/>
+  <text x="622" y="150" text-anchor="middle" class="mono" font-size="15" fill="#e5e7eb">Parallel agents</text>
+  <text x="622" y="172" text-anchor="middle" class="mono" font-size="10" fill="#cbd5e1">provider/agent-a · b · c</text>
+  <text x="622" y="192" text-anchor="middle" class="mono" font-size="11" fill="#86efac">iterations/*.md</text>
+
+  <path d="M722 166 H772" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect class="box" x="778" y="120" width="172" height="92" rx="12"/>
+  <text x="864" y="150" text-anchor="middle" class="mono" font-size="15" fill="#e5e7eb">Merge</text>
+  <text x="864" y="174" text-anchor="middle" class="mono" font-size="11" fill="#cbd5e1">best contributions</text>
+  <text x="864" y="194" text-anchor="middle" class="mono" font-size="11" fill="#86efac">plan + comparison</text>
+
+  <path d="M864 212 V270" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect class="box" x="700" y="278" width="250" height="96" rx="12"/>
+  <text x="825" y="314" text-anchor="middle" class="mono" font-size="15" fill="#fde68a">In-depth quiz</text>
+  <text x="825" y="338" text-anchor="middle" class="mono" font-size="12" fill="#cbd5e1">enabled in the scaffold</text>
+  <text x="825" y="358" text-anchor="middle" class="mono" font-size="12" fill="#86efac">example follows plan.md</text>
+
+  <path d="M700 326 H600" stroke="#7dd3fc" stroke-width="2" marker-end="url(#arrow)"/>
+  <rect class="box" x="320" y="278" width="270" height="96" rx="12"/>
+  <text x="455" y="314" text-anchor="middle" class="mono" font-size="15" fill="#e5e7eb">Plan handoff</text>
+  <text x="455" y="338" text-anchor="middle" class="mono" font-size="12" fill="#cbd5e1">plan.md · comparison.md</text>
+  <text x="455" y="358" text-anchor="middle" class="mono" font-size="12" fill="#86efac">merge-report.md · plan.md authoritative</text>
+
+  <rect class="box2" x="50" y="408" width="900" height="70" rx="12"/>
+  <text x="72" y="438" class="mono" font-size="13" fill="#cbd5e1">MoonLander ends at the plan handoff — it does not generate the story.</text>
+  <text x="72" y="460" class="mono" font-size="13" fill="#94a3b8">Next: type "start" in the generated project to produce story.md.</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L9,3 z" fill="#7dd3fc"/>
+    </marker>
+  </defs>
+</svg>

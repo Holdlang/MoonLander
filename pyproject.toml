@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moonlander"
+version = "0.0.1"
+description = "Template-driven LLM agent project creator"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Holdlang" }]
+keywords = ["agents", "skills", "templates", "llm", "project-generator"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://github.com/Holdlang/MoonLander"
+Repository = "https://github.com/Holdlang/MoonLander"
+
+[project.scripts]
+moonlander = "moonlander:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools]
+package-dir = { "" = "scripts" }
+py-modules = [
+  "moonlander",
+  "ml_common",
+  "ml_templates",
+  "ml_questions",
+  "ml_scaffold",
+  "ml_maintenance",
+  "ml_import_job",
+  "ml_settings",
+  "ml_install",
+]
+
+[tool.setuptools.data-files]
+"share/moonlander/templates/agents" = ["templates/agents/*.md"]
+"share/moonlander/templates/rules" = ["templates/rules/base.md"]
+"share/moonlander/templates/jobs/Documentation" = ["templates/jobs/Documentation/*.md"]
+"share/moonlander/templates/jobs/Finance" = ["templates/jobs/Finance/*.md"]
+"share/moonlander/templates/jobs/IT-Engineer" = ["templates/jobs/IT-Engineer/*.md"]
+"share/moonlander/templates/extensions" = ["templates/extensions/*.md"]
+"share/moonlander/templates/jobs/Creative-Writing" = ["templates/jobs/Creative-Writing/*.md"]
+"share/moonlander/skills/catalog" = ["skills/catalog/SKILL.md"]
+"share/moonlander/skills/convert-agent" = ["skills/convert-agent/SKILL.md"]
+"share/moonlander/skills/import-job" = ["skills/import-job/SKILL.md"]
+"share/moonlander/skills/maintenance" = ["skills/maintenance/SKILL.md"]
+"share/moonlander/skills/moonlander" = ["skills/moonlander/SKILL.md"]
+"share/moonlander/skills/record-example" = ["skills/record-example/SKILL.md"]
+"share/moonlander/skills/start" = ["skills/start/SKILL.md"]
