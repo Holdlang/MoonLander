@@ -25,6 +25,28 @@ temp/               local scratch, release checklist, and generated experiments 
 tests/              pytest
 ```
 
+## Why MoonLander exists
+
+There are many talented people who have created and published their agent workflows,
+but in my opinion they are sometimes too specialized.
+
+AI, LLMs, and agents are all changing rapidly. So I wanted to create a simple skill
+set that is usable to create, modify, or update projects depending on the user's needs
+and the changing ecosystem we work in. Another thing is that most of the released
+skill sets are only for IT, and there are many other types of projects where agentic
+workflows can be used.
+
+In my opinion, a successful project that is not too token-hungry starts with a proper
+plan. This plan needs to be properly written and structured so the agent can follow it.
+
+This is how the idea of a data-driven project generator was born.
+
+I will slowly add new templates to the project as I have a need for them, and the
+community can extend it too.
+
+You can download, fork, or change this project freely. I will be happy to hear back
+from anyone who was able to use it for something cool or made their work easier.
+
 ## Requirements
 
 - Python 3.11+ (stdlib only; no pip install needed)
@@ -193,28 +215,6 @@ python scripts/moonlander.py new --name "Rust Lean" --description "..." \
 Inspect them with `moonlander list extensions` (or `list extensions --job <ref>`).
 Answers are passed with `--answer key=value` (repeatable) or `--answers-json FILE|JSON`,
 or prompted interactively.
-
-## Why MoonLander exists
-
-There are many talented people who have created and published their agent workflows,
-but in my opinion they are sometimes too specialized.
-
-AI, LLMs, and agents are all changing rapidly. So I wanted to create a simple skill
-set that is usable to create, modify, or update projects depending on the user's needs
-and the changing ecosystem we work in. Another thing is that most of the released
-skill sets are only for IT, and there are many other types of projects where agentic
-workflows can be used.
-
-In my opinion, a successful project that is not too token-hungry starts with a proper
-plan. This plan needs to be properly written and structured so the agent can follow it.
-
-This is how the idea of a data-driven project generator was born.
-
-I will slowly add new templates to the project as I have a need for them, and the
-community can extend it too.
-
-You can download, fork, or change this project freely. I will be happy to hear back
-from anyone who was able to use it for something cool or made their work easier.
 
 ## Documentation
 
