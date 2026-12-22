@@ -32,7 +32,7 @@ but in my opinion they are sometimes too specialized.
 
 AI, LLMs, and agents are all changing rapidly. So I wanted to create a simple skill
 set that is usable to create, modify, or update projects depending on the user's needs
-and the changing ecosystem we work in. Another thing is that most of the released
+and the changing ecosystem we work in. Another reason is that most of the released
 skill sets are only for IT, and there are many other types of projects where agentic
 workflows can be used.
 
