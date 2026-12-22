@@ -1,11 +1,7 @@
 # MoonLander
 
 Template-driven LLM Agent Project Creator. A skill set that generates an agent-specific
-project layout (for OMP: `.omp/AGENTS.md`, `.omp/RULES.md`, `.omp/skills/`; for Claude:
-`.claude/CLAUDE.md`, `.claude/rules/rules.md`, `.claude/skills/`; for Hermes:
-`.hermes.md`, `.hermes/RULES.md`, `.hermes/skills/`; for OpenCode: `AGENTS.md`,
-`.opencode/RULES.md`, `.opencode/skills/`; for general: `AGENTS.md`, `rules.md`,
-`skills/`), a category-organized job definition for a new project, and a planning
+project layout, a category-organized job definition for a new project, and a planning
 handoff for the worker agent.
 
 > **AI-assisted, human-directed.** MoonLander is built with AI assistance under human
