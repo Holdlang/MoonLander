@@ -23,7 +23,7 @@ python scripts/moonlander.py doctor
 `doctor` validates templates, placeholders, skills and scripts. Expected output:
 
 ```
-OK: 5 agents, 10 jobs, 2 extensions, skills and scripts present
+OK: 5 agents, 20 jobs, 2 extensions, skills and scripts present
 ```
 
 ## Simple workflow (agent-driven)

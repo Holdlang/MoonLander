@@ -166,10 +166,20 @@ Shipped jobs:
 | IT-Engineer | Game-Development | engine, target platform, testing, git |
 | IT-Engineer | Web-Frontend | framework, styling, tests, git |
 | IT-Engineer | Code-Reviewer | review target (whole-repo/path/diff), target path, base ref, focus, depth, optional spec, report format |
+| IT-Engineer | Test-Engineer | scope, language, framework, test depth, coverage target, CI provider |
+| IT-Engineer | Security-Auditor | audit target, path/diff ref, threat model, compliance, depth, report format |
+| IT-Engineer | DevOps-Engineer | platform, cloud, CI provider, container, IaC tool, environment, observability |
+| IT-Engineer | API-Designer | protocol, API style, auth, data store, versioning, spec format, examples |
+| IT-Engineer | UI-UX-Designer | product type, platform, style, deliverables, accessibility, output format |
 | IT-Engineer | Windows-Binary-Debugger | binary path (required), debugger, goal, git |
 | Finance | Finance-Advisor | currency, horizon, risk, constraints |
 | Creative-Writing | Short-Novel | genre, length (int), POV, tone |
+| Creative-Writing | Character-Biography | genre, role, setting, depth, length, relationships/timeline/secrets |
 | Documentation | Technical-Writer | audience, format, include examples (bool) |
+| Business | Product-Manager | product stage, audience, deliverable, horizon, metrics, risks, market notes |
+| Marketing | Content-Marketer | channel, audience, campaign goal, cadence, count, tone, SEO/CTA |
+| Research | Literature-Reviewer | topic (required), scope, source types, citation style, depth, gaps |
+| Research | Data-Analyst | data source, input path, analysis goal (required), tools, output format, audience |
 
 Example chain: `IT-Engineer/Software-Developer` → `IT-Engineer/Rust-Developer` →
 `IT-Engineer/Rust-Backend-Developer`. Selecting the last job merges all three step
