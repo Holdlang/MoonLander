@@ -23,6 +23,7 @@ def test_new_full_omp_project(tmp_path: Path, capsys):
             "--models", "model-a,model-b",
             "--mode", "parallel",
             "--quiz", "yes",
+            "--roast", "yes",
             "--answer", "language=rust",
             "--answer", "testing=thorough",
             "--answer", "formal_verification=yes",
@@ -37,6 +38,7 @@ def test_new_full_omp_project(tmp_path: Path, capsys):
     assert "Project scaffolded at" in out
     # Quiz runs after the multi-model merge
     assert out.index("Base draft") < out.index("Quiz (AFTER the merge/draft)")
+    assert out.index("Quiz (AFTER the merge/draft)") < out.index("Roast (AFTER the plan is complete)")
 
     proj = tmp_path / "demo-app"
     readme = (proj / "README.md").read_text(encoding="utf-8")
@@ -62,6 +64,7 @@ def test_new_full_omp_project(tmp_path: Path, capsys):
 
     assert not (proj / "skills").exists()
     assert (proj / ".omp" / "skills" / "start" / "SKILL.md").is_file()
+    assert (proj / ".omp" / "skills" / "roast" / "SKILL.md").is_file()
     assert (proj / ".omp" / "skills" / "maintenance" / "SKILL.md").is_file()
     assert (proj / ".omp" / "skills" / "import-job" / "SKILL.md").is_file()
     for script in ("ml_common.py", "ml_maintenance.py", "ml_import_job.py"):
@@ -102,6 +105,7 @@ def test_new_full_omp_project(tmp_path: Path, capsys):
     }
     assert manifest["research"] is True
     assert manifest["quiz"] is True
+    assert manifest["roast"] is True
     assert manifest["multi_model"] == {"enabled": True, "models": ["model-a", "model-b"], "mode": "parallel"}
     assert manifest["agent_output"] == ".omp/AGENTS.md"
     assert manifest["rules_file"] == ".omp/RULES.md"
@@ -143,9 +147,11 @@ def test_new_general_agent_without_multi_model(tmp_path: Path):
     proj = tmp_path / "plain"
     manifest = _read_manifest(proj)
     assert manifest["multi_model"] == {"enabled": False, "models": [], "mode": None}
+    assert manifest["roast"] is False
     assert not (proj / "iterations").exists()
     assert (proj / "AGENTS.md").is_file()
     assert (proj / "skills" / "start" / "SKILL.md").is_file()
+    assert (proj / "skills" / "roast" / "SKILL.md").is_file()
     assert (proj / "skills" / "maintenance" / "SKILL.md").is_file()
     assert (proj / "skills" / "import-job" / "SKILL.md").is_file()
 

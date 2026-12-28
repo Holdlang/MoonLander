@@ -41,6 +41,7 @@ python scripts/moonlander.py new
   [--research yes|no]
   [--multi-model yes|no] [--models a,b] [--mode parallel|sequential]
   [--quiz yes|no]
+  [--roast yes|no]
   [--job Category/JobType ...]   # repeatable or comma-separated; or none
   [--agent <id>]
   [--answer KEY=VALUE ...] [--answers-json FILE|JSON]
@@ -61,6 +62,7 @@ python scripts/moonlander.py new
 | `--models` | Which models? | Comma-separated; required with `--multi-model yes` |
 | `--mode` | Parallel or sequential? | Default `parallel` |
 | `--quiz` | In-depth quiz after iteration 1? | `yes`/`no`; runs AFTER the multi-model merge, using model iterations/comparison for question ideas |
+| `--roast` | Run the roast skill after the plan is created? | `yes`/`no`; adds a runbook step to review `plan.md` and write `roast.md` after the plan/quiz |
 | `--answer` | Job-specific questions | Repeatable `key=value`; see [Job questions](job-questions.md) |
 | `--answers-json` | Job-specific questions | JSON file path or inline JSON object; flags override |
 | `--out` | — | Full creation: parent directory for `<slug>/` (default: `<MoonLander>/projects`). Empty init (`new --agent <id>`): target project directory (default: current directory) |
@@ -69,7 +71,7 @@ python scripts/moonlander.py new
 
 Order of questions when prompting: name -> description -> job -> multi-model
 (yes/no, only if the agent supports subagents) -> research -> models -> mode (only if
-multi-model yes) -> quiz -> job-specific questions (the `extensions` multi-select comes
+multi-model yes) -> quiz -> roast -> job-specific questions (the `extensions` multi-select comes
 first when the selected job has extensions). This is two rounds: round 1 resolves
 project/job/agent and the multi-model yes/no decision; round 2 asks only the remaining
 questions for the selected job(s).
@@ -92,6 +94,7 @@ moonlander configure [--project <dir>]
   [--research yes|no]
   [--multi-model yes|no] [--models a,b] [--mode parallel|sequential]
   [--quiz yes|no]
+  [--roast yes|no]
   [--job Category/JobType ...]
   [--agent <id>]
   [--answer KEY=VALUE ...] [--answers-json FILE|JSON]
@@ -99,7 +102,7 @@ moonlander configure [--project <dir>]
 ```
 
 Configures a project created by `moonlander new --agent <id>`. It runs the same
-questions as full `new` (job, multi-model, research, quiz, job-specific answers) and
+questions as full `new` (job, multi-model, research, quiz, roast, job-specific answers) and
 updates the existing directory: renders the job file, updates `README.md`, the agent
 guide, and `.moonlander.json` (`status: "configured"`), adds `research.md` and
 multi-model stubs when requested, and preserves the existing rules file and scripts.
@@ -124,7 +127,7 @@ moonlander install
 - `--skills-dir` — explicit destination override
 - `--skill` — install only the named skill (repeatable); default: repo-level skills
   (`moonlander`, `catalog`, `convert-agent`, `record-example`). Project-scoped skills
-  (`start`, `maintenance`, `import-job`) are copied by `new` and can be selected
+  (`start`, `roast`, `maintenance`, `import-job`) are copied by `new` and can be selected
   explicitly with `--skill`.
 - `--link` — link skill directories instead of copying
 - `--force` — replace existing skill directories
@@ -158,8 +161,8 @@ python scripts/moonlander.py apply-agent --project <project-dir> --agent <id> [-
 - Existing files are preserved unless `--force` is passed; the rules file is only
   created when missing (seeded from an existing root `rules.md` when present) and is
   never overwritten.
-- Ensures `README.md`, the agent skills dir (`skills_dir`) with `start`, `maintenance`,
-  and `import-job` skills, `scripts/`, and `logs/` exist and updates `.moonlander.json`
+- Ensures `README.md`, the agent skills dir (`skills_dir`) with `start`, `roast`,
+  `maintenance`, and `import-job` skills, `scripts/`, and `logs/` exist and updates `.moonlander.json`
   (`agent`, `agent_output`, `agent_supports_subagents`, `rules_file`, `skills_dir`).
 - Other agent files (e.g. `CLAUDE.md`) are left untouched.
 

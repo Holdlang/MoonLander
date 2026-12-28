@@ -19,7 +19,7 @@ from ml_common import (
 )
 from ml_templates import AgentTemplate, JobTemplate, get_jobs, job_ref
 
-SKILLS_COPIED = ("moonlander", "catalog", "start", "maintenance", "import-job")
+SKILLS_COPIED = ("moonlander", "catalog", "start", "roast", "maintenance", "import-job")
 SCRIPTS_COPIED = ("ml_common.py", "ml_maintenance.py", "ml_import_job.py")
 
 DEFAULT_RULES = """# Rules — {{project_name}}
@@ -262,6 +262,7 @@ def _manifest_base(
         "research": False,
         "multi_model": {"enabled": False, "models": [], "mode": None},
         "quiz": False,
+        "roast": False,
         "rules_file": values["rules_ref"],
         "skills_dir": values["skills_dir"],
         "status": status,
@@ -401,6 +402,7 @@ def configure_project(
     research: bool = False,
     multi_model: dict[str, Any] | None = None,
     quiz: bool = False,
+    roast: bool = False,
     force: bool = False,
 ) -> tuple[Path, dict[str, Any]]:
     """Configure an initialized project in place with job, answers, and planning stubs."""
@@ -464,6 +466,7 @@ def configure_project(
                 "mode": multi_model.get("mode") if multi_model.get("enabled") else None,
             },
             "quiz": bool(quiz),
+            "roast": bool(roast),
             "rules_file": values["rules_ref"],
             "skills_dir": values["skills_dir"],
             "status": "configured",
@@ -575,6 +578,7 @@ def scaffold(
     research: bool = False,
     multi_model: dict[str, Any] | None = None,
     quiz: bool = False,
+    roast: bool = False,
     force: bool = False,
 ) -> tuple[Path, dict[str, Any]]:
     """Write the generated project tree and return (project_dir, manifest)."""
@@ -693,6 +697,7 @@ def scaffold(
             "mode": multi_model.get("mode") if multi_model.get("enabled") else None,
         },
         "quiz": bool(quiz),
+        "roast": bool(roast),
         "rules_file": values["rules_ref"],
         "skills_dir": values["skills_dir"],
         "status": "configured",
@@ -950,6 +955,12 @@ def runbook(manifest: dict[str, Any], out_dir: Path | str) -> list[str]:
             f"{n}. Quiz (AFTER the merge/draft): write questions.md with in-depth questions drawn from "
             "plan.md, comparison.md and iterations/*.md (open questions, risks, disagreements from other "
             "models), ask the user, then fold the answers into plan.md"
+        )
+    if manifest.get("roast"):
+        n += 1
+        steps.append(
+            f"{n}. Roast (AFTER the plan is complete): run the roast skill on plan.md, "
+            "write findings and user decisions to roast.md"
         )
     if manifest["job_answers"]:
         n += 1

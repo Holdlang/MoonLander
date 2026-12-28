@@ -23,7 +23,7 @@ def test_new_agent_only_initializes_current_directory(tmp_path: Path, repo_root:
     assert manifest["project_name"] == "kanban"
     assert (project / ".omp" / "AGENTS.md").is_file()
     assert (project / ".omp" / "RULES.md").is_file()
-    for skill in ("moonlander", "catalog", "start", "maintenance", "import-job"):
+    for skill in ("moonlander", "catalog", "start", "roast", "maintenance", "import-job"):
         assert (project / ".omp" / "skills" / skill / "SKILL.md").is_file()
     assert not (project / "jobs").exists()
     assert "moonlander" in (project / "README.md").read_text(encoding="utf-8")
@@ -59,6 +59,7 @@ def test_configure_initialized_project_in_place(tmp_path: Path, repo_root: Path,
             "--answer", "git_target=local",
             "--research", "yes",
             "--quiz", "no",
+            "--roast", "yes",
             "--yes",
         ]
     )
@@ -70,6 +71,7 @@ def test_configure_initialized_project_in_place(tmp_path: Path, repo_root: Path,
     assert manifest["job"]["ref"] == "IT-Engineer/Rust-Developer"
     assert manifest["job_answers"]["language"] == "rust"
     assert manifest["research"] is True
+    assert manifest["roast"] is True
     assert (project / "jobs" / "IT-Engineer" / "Rust-Developer.md").is_file()
     assert (project / "research.md").is_file()
     assert "custom rule" in rules.read_text(encoding="utf-8")

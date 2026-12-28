@@ -135,8 +135,8 @@ def _collect_planning(
     root: Path,
     qr: Questioner,
     agent: Any,
-) -> tuple[Any, dict[str, str], bool, dict[str, Any], bool]:
-    """Collect job/planning answers (job, job_answers, research, multi_model, quiz)."""
+) -> tuple[Any, dict[str, str], bool, dict[str, Any], bool, bool]:
+    """Collect job/planning answers (job, job_answers, research, multi_model, quiz, roast)."""
     # Job type(s)
     if args.job is None:
         raw_jobs = qr.text(
@@ -200,6 +200,15 @@ def _collect_planning(
             default=False,
         )
 
+    # Technical plan roast after the plan is created (round 2)
+    if args.roast is not None:
+        roast = args.roast
+    else:
+        roast = qr.yes_no(
+            "After the plan is created, run the roast skill to technically review it?",
+            default=False,
+        )
+
     # Job-specific questions (extension selection first, then job/extension questions)
     explicit: dict[str, str] = {}
     if args.answers_json:
@@ -235,7 +244,7 @@ def _collect_planning(
             job_answers["extensions"] = selected_extensions
     else:
         job_answers = {}
-    return job, job_answers, research, multi_model, quiz
+    return job, job_answers, research, multi_model, quiz, roast
 
 
 def cmd_new(args: argparse.Namespace) -> int:
@@ -254,6 +263,7 @@ def cmd_new(args: argparse.Namespace) -> int:
             or args.multi_model is not None
             or args.research is not None
             or args.quiz is not None
+            or args.roast is not None
             or args.answer
             or args.answers_json
             or args.models
@@ -288,7 +298,7 @@ def cmd_new(args: argparse.Namespace) -> int:
     agent = select_agent(root, agent_id)
     name = (args.name or "").strip()
     description, description_source = _read_description(args, qr)
-    job, job_answers, research, multi_model, quiz = _collect_planning(args, root, qr, agent)
+    job, job_answers, research, multi_model, quiz, roast = _collect_planning(args, root, qr, agent)
 
     out_root = Path(args.out).resolve() if args.out else root / "projects"
     try:
@@ -304,6 +314,7 @@ def cmd_new(args: argparse.Namespace) -> int:
             research=research,
             multi_model=multi_model,
             quiz=quiz,
+            roast=roast,
             force=args.force,
         )
     except FileExistsError as exc:
@@ -338,7 +349,7 @@ def cmd_configure(args: argparse.Namespace) -> int:
         description = existing_description
         if not description and qr.interactive:
             description, description_source = _read_description(args, qr)
-    job, job_answers, research, multi_model, quiz = _collect_planning(args, root, qr, agent)
+    job, job_answers, research, multi_model, quiz, roast = _collect_planning(args, root, qr, agent)
     try:
         out_dir, manifest = configure_project(
             root=root,
@@ -352,6 +363,7 @@ def cmd_configure(args: argparse.Namespace) -> int:
             research=research,
             multi_model=multi_model,
             quiz=quiz,
+            roast=roast,
             force=args.force,
         )
     except (FileNotFoundError, FileExistsError) as exc:
@@ -659,6 +671,7 @@ def cmd_doctor(args: argparse.Namespace) -> int:
         "convert-agent",
         "record-example",
         "start",
+        "roast",
         "maintenance",
         "import-job",
     ):
@@ -747,6 +760,8 @@ def build_parser() -> argparse.ArgumentParser:
                      help="run models in parallel or one after the other")
     new.add_argument("--quiz", type=_parse_yes_no, default=None, metavar="yes|no",
                      help="quiz the user in-depth after the first iteration")
+    new.add_argument("--roast", type=_parse_yes_no, default=None, metavar="yes|no",
+                     help="run the roast skill on plan.md after the plan is created")
     new.add_argument(
         "--job",
         action="append",
@@ -782,6 +797,8 @@ def build_parser() -> argparse.ArgumentParser:
                      help="run models in parallel or one after the other")
     cfg.add_argument("--quiz", type=_parse_yes_no, default=None, metavar="yes|no",
                      help="quiz the user in-depth after the first iteration")
+    cfg.add_argument("--roast", type=_parse_yes_no, default=None, metavar="yes|no",
+                     help="run the roast skill on plan.md after the plan is created")
     cfg.add_argument(
         "--job",
         action="append",

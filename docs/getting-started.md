@@ -67,7 +67,8 @@ rounds so questions are only asked when relevant:
 7. **Only if round 1 chose multi-model:** which models? parallel or sequential?
    If multi-model is off, models/mode are not asked.
 8. After the first iteration, quiz the user in-depth? (yes/no)
-9. Job-specific questions **only from the selected job template(s)** (see
+9. After the plan is created, run the roast skill to technically review it? (yes/no)
+10. Job-specific questions **only from the selected job template(s)** (see
    [Job questions](job-questions.md)); parent jobs and multiple selected jobs are merged
    and preset answers are skipped. If the job has extensions, the first question is a
    numbered multi-select (`extensions`) listing the available extensions; enter
@@ -90,6 +91,7 @@ python scripts/moonlander.py new \
   --research yes \
   --multi-model yes --models "model-a,model-b" --mode parallel \
   --quiz yes \
+  --roast yes \
   --answer language=rust --answer testing=thorough \
   --answer formal_verification=no --answer git_target=local
 
@@ -127,30 +129,33 @@ Description can be a file path (`--description ./brief.md` or
   .omp/skills/moonlander/SKILL.md    OMP skill dir (configure an initialized project)
   .omp/skills/catalog/SKILL.md       OMP skill dir (list templates/jobs/extensions/questions)
   .omp/skills/start/SKILL.md         OMP skill dir (execute the existing plan/job)
+  .omp/skills/roast/SKILL.md         OMP skill dir (technically review the plan -> roast.md)
   .omp/skills/maintenance/SKILL.md   OMP skill dir (log mining -> rules/skills)
   .omp/skills/import-job/SKILL.md    OMP skill dir (import jobs from external projects)
   .claude/CLAUDE.md             rendered Claude agent template (Claude Code memory file)
   .claude/rules/rules.md        persistent rules for Claude (loaded from `.claude/rules/`)
   .claude/skills/moonlander/SKILL.md    Claude skill dir (invoked as `/moonlander`; configures the project)
   .claude/skills/start/SKILL.md         Claude skill dir (invoked as `/start`; executes the plan/job)
+  .claude/skills/roast/SKILL.md         Claude skill dir (invoked as `/roast`; technically reviews the plan)
   .claude/skills/maintenance/SKILL.md   Claude skill dir (invoked as `/maintenance`)
   .claude/skills/import-job/SKILL.md    Claude skill dir (invoked as `/import-job`)
   .hermes.md                    rendered Hermes context file
   .hermes/RULES.md              persistent rules for Hermes
-  .hermes/skills/               Hermes skill dir (moonlander, catalog, start, maintenance, import-job)
+  .hermes/skills/               Hermes skill dir (moonlander, catalog, start, roast, maintenance, import-job)
   AGENTS.md                     rendered OpenCode/general agent template
   .opencode/RULES.md            persistent rules for OpenCode
-  .opencode/skills/             OpenCode skill dir (moonlander, catalog, start, maintenance, import-job)
+  .opencode/skills/             OpenCode skill dir (moonlander, catalog, start, roast, maintenance, import-job)
   rules.md                      persistent rules (general layout)
   jobs/<Category>/<JobType>.md  rendered job steps + `## Project Answers`
   skills/moonlander/SKILL.md    general skill dir (configure an initialized project)
   skills/catalog/SKILL.md       general skill dir (list templates/jobs/extensions/questions)
   skills/start/SKILL.md         general skill dir (execute the existing plan/job)
+  skills/roast/SKILL.md         general skill dir (technically review the plan -> roast.md)
   skills/maintenance/SKILL.md   general skill dir (log mining -> rules/skills)
   skills/import-job/SKILL.md    general skill dir (import jobs from external agent projects)
   scripts/                      ml_common.py, ml_maintenance.py, ml_import_job.py
   logs/                         maintenance input
-  .moonlander.json              manifest (answers, agent, job, layout, multi-model, quiz, ...)
+  .moonlander.json              manifest (answers, agent, job, layout, multi-model, quiz, roast, ...)
   research.md                   when --research yes
   iterations/<model>.prompt.md  when --multi-model yes
   comparison.md                 when --multi-model yes (criteria matrix: base vs models)
@@ -197,6 +202,9 @@ seeded from an existing root `rules.md` when present.
 - **quiz=yes** — after the merge (or the draft when no multi-model) write `questions.md`,
   drawing question ideas from `comparison.md` and `iterations/*.md` (open questions,
   risks, disagreements), ask the user, fold answers into `plan.md`
+- **roast=yes** — after the plan is complete (and after the quiz when enabled), run the
+  `roast` skill on `plan.md`; write findings and user decisions to `roast.md` without
+  changing `plan.md` unless the user accepts a finding and asks for the fix
 - **job answers** — record them in `plan.md` and the project rules file (`rules.md` or
   `.omp/RULES.md` per agent layout) as worker-agent instructions:
   `git_target=local` -> `git init` + initial commit; `remote` -> add `remote_url`;
@@ -214,10 +222,11 @@ Point your agent at the skill docs:
 
 - `skills/moonlander/SKILL.md` — create a project
 - `skills/start/SKILL.md` — execute an already-planned generated project in any agent template
+- `skills/roast/SKILL.md` — technically review the plan and record decisions in `roast.md`
 - `skills/maintenance/SKILL.md` — learn rules/skills from logs
 - `skills/import-job/SKILL.md` — import jobs from external agent projects
 
-Generated projects already contain `start/`, `maintenance/`, and `import-job/` skills
+Generated projects already contain `start/`, `roast/`, `maintenance/`, and `import-job/` skills
 plus the scripts they need in `<project>/scripts/`, so they run standalone.
 
 ## Running MoonLander's tests

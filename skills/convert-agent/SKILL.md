@@ -43,7 +43,7 @@ This applies the target agent template layout:
 - writes the target agent guide at its template `output` (e.g. `.claude/CLAUDE.md`)
 - creates the target rules file (`defaults.rules_file`) seeded from the project's
   existing rules file when present; it never overwrites an existing rules file
-- copies the `start`, `maintenance`, and `import-job` skills into the target `skills_dir`
+- copies the `start`, `roast`, `maintenance`, and `import-job` skills into the target `skills_dir`
 - copies `scripts/{ml_common,ml_maintenance,ml_import_job}.py` and ensures `logs/`
 - updates `.moonlander.json` (`agent`, `agent_output`, `agent_supports_subagents`,
   `rules_file`, `skills_dir`)
@@ -58,8 +58,8 @@ Check that:
 - the target agent guide exists at the path from the updated manifest
 - the target rules file exists and contains the previous project rules (for example
   `.omp/RULES.md` → `.claude/rules/rules.md`)
-- the target `skills_dir` contains `start/SKILL.md`, `maintenance/SKILL.md`, and
-  `import-job/SKILL.md`
+- the target `skills_dir` contains `start/SKILL.md`, `roast/SKILL.md`,
+  `maintenance/SKILL.md`, and `import-job/SKILL.md`
 - `.moonlander.json` now records the target `agent`, `agent_output`, `rules_file`, and
   `skills_dir`
 - planning artifacts are untouched: `plan.md`, `research.md`, `iterations/`,
@@ -71,7 +71,7 @@ Old paths are the values captured from the manifest in step 1. Report them to th
 and ask before deleting anything.
 
 - Preserve custom skills: before removing the old `skills_dir`, copy any subdirectories
-  other than `start`, `maintenance`, and `import-job` into the new `skills_dir`.
+  other than `start`, `roast`, `maintenance`, and `import-job` into the new `skills_dir`.
 - Preserve agent-specific user configuration (for example `.claude/settings.json`,
   `.claude/agents/`, or other user files in `.omp/`). Do not delete an entire config
   directory if it contains anything beyond the old MoonLander-generated guide, rules
@@ -109,7 +109,7 @@ Dry-run mode is read-only and always prints a verbose report:
    - target agent guide: would create, or would skip because it already exists
    - target rules file: would create (seeded from the old rules file if present, else
      rendered from `templates/rules/base.md`), or would skip because it exists
-   - target skills (`start`, `maintenance`, `import-job`): which files would be copied
+   - target skills (`start`, `roast`, `maintenance`, `import-job`): which files would be copied
      or skipped
    - `scripts/{ml_common,ml_maintenance,ml_import_job}.py`: which would be copied or
      skipped

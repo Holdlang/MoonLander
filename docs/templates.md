@@ -56,7 +56,7 @@ The selected agent template controls the generated project's agent-specific layo
 `output` is the agent guide path, `defaults.rules_file` is the persistent rules path,
 and `defaults.skills_dir` is the agent skills directory (default `skills`). Skills are
 copied only to that directory. For OMP this produces a proper `.omp/` directory
-containing `AGENTS.md`, `RULES.md`, and `skills/` (moonlander + catalog + start + maintenance + import-job); for
+containing `AGENTS.md`, `RULES.md`, and `skills/` (moonlander + catalog + start + roast + maintenance + import-job); for
 Claude it produces Claude Code's `.claude/` layout: `.claude/CLAUDE.md` (project
 memory), `.claude/rules/rules.md` (rules loaded at session start from `.claude/rules/`),
 and `.claude/skills/<name>/SKILL.md` (skills invoked as `/<name>` or auto-matched).

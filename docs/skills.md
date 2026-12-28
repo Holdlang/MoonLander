@@ -1,6 +1,6 @@
 # Skills
 
-MoonLander ships seven skills in `skills/`, each a `SKILL.md` an agent can read and
+MoonLander ships eight skills in `skills/`, each a `SKILL.md` an agent can read and
 follow:
 
 | Skill | Purpose | Copied into generated projects |
@@ -10,6 +10,7 @@ follow:
 | `convert-agent` | Convert an existing MoonLander project to another agent template | no |
 | `record-example` | Record a shareable Markdown walkthrough under `examples/` | no |
 | `start` | Execute an already-planned generated project; produce the job deliverable | yes |
+| `roast` | Technically roast the project plan, propose fixes, and record user decisions/overrides | yes |
 | `maintenance` | Learn from logs; promote patterns to rules/skills | yes |
 | `import-job` | Import job definitions from external agent projects | yes |
 
@@ -37,8 +38,8 @@ to override, `--link` to link instead of copy, and `--dry-run` to preview. Defau
 
 Default `install` copies the repo-level skills (`moonlander`, `catalog`,
 `convert-agent`, `record-example`). Generated projects copy `moonlander`, `catalog`,
-and the project-scoped skills (`start`, `maintenance`, `import-job`) into the agent
-`skills_dir`; select project-only skills explicitly with `--skill` only when needed.
+and the project-scoped skills (`start`, `roast`, `maintenance`, `import-job`) into the
+agent `skills_dir`; select project-only skills explicitly with `--skill` only when needed.
 `install` does not create `.omp/AGENTS.md`, `.omp/RULES.md`, job files, or project
 scripts — use `new` for an initialized project or `apply-agent` for an existing one.
 
@@ -54,7 +55,7 @@ The orchestrator an agent follows when asked to configure an initialized project
    file), job type(s), agent template, and the multi-model yes/no decision (only if the
    agent supports subagents; do not ask models/mode yet). Round 2: resolve the selected
    job(s) with `moonlander list questions --job ...` and ask only research, models/mode
-   (only if round 1 chose multi-model), quiz, and those job-specific questions
+   (only if round 1 chose multi-model), quiz, roast (yes/no), and those job-specific questions
    (including the `extensions` multi-select when available). Questions from unselected
    jobs are never shown.
 2. **Configure in place** — run `moonlander configure --project . ...` with flags (not
@@ -74,6 +75,9 @@ The orchestrator an agent follows when asked to configure an initialized project
    - otherwise write `plan.md` following the job steps
    - `quiz: true` -> after the merge (or draft), write `questions.md` drawing question
      ideas from `comparison.md` and `iterations/*.md`, ask the user, fold answers into `plan.md`
+   - `roast: true` -> after the plan (and quiz) is complete, run the `roast` skill on
+     `plan.md` and write `roast.md`; do not edit `plan.md` unless the user accepts a
+     finding and asks for the fix
    - record job answers (`git_target`, `testing`, `formal_verification`, `language`)
      in `plan.md`/`rules.md` for the worker agent; do not implement the project here
      (no app scaffold, dependency installs, builds/tests, or `git init`/commit)
@@ -104,8 +108,9 @@ template layout, for example `omp` to `claude`:
    `moonlander list agents`.
 2. Run `moonlander apply-agent --project <dir> --agent <target>`.
    This writes the target agent guide, seeds the target rules file from the existing
-   rules file, copies the project skills (`moonlander`, `catalog`, `start`, `maintenance`, `import-job`) into the target
-   `skills_dir`, copies scripts, and updates `.moonlander.json`.
+   rules file, copies the project skills (`moonlander`, `catalog`, `start`, `roast`,
+   `maintenance`, `import-job`) into the target `skills_dir`, copies scripts, and
+   updates `.moonlander.json`.
 3. Verify the new layout and that planning artifacts are untouched.
 4. Offer optional cleanup of the old agent layout; delete old files only after user
    confirmation, preserving custom skills and agent-specific user configuration.
@@ -151,6 +156,25 @@ opens a generated project directory and says "start" (or invokes `/skill:start` 
 3. Does not redo MoonLander planning (research, multi-model iterations, quiz); if
    `plan.md` is absent it uses the generated job file and project answers directly.
 
+ ## `skills/roast/SKILL.md`
+
+Copied into every generated project. It technically reviews the project plan and
+records the outcome in `roast.md`:
+
+1. Reads `.moonlander.json`, `plan.md` (authoritative), rules, the job file, research,
+   and relevant repository files; if `plan.md` is missing it stops and asks for a plan.
+2. Steel-mans the plan first, then audits requirements, architecture, data/state, API
+   contracts, security, reliability, performance, testing, delivery, maintainability,
+   and agent-executability. Findings are severity-tagged with location, impact,
+   evidence, and a concrete fix (or a test/spike that settles the uncertainty).
+3. Gives a verdict (`Sound`, `Sound with revisions`, `Rethink`, or `Not viable`).
+4. Evaluates user decisions on technical merit: valid user reasoning or a valid
+   alternative withdraws a finding; insufficient reasoning keeps it open. A user can
+   still overrule, recorded as `Overruled by user — skill disagrees` with the user's
+   reason and remaining risk.
+5. Writes `roast.md` with findings, decision log, accepted plan changes, and open
+   questions; appends a dated review round when the file already exists.
+
 ## `skills/maintenance/SKILL.md`
 
 Copied into every generated project along with `scripts/ml_maintenance.py` and
@@ -175,6 +199,7 @@ symlinks) to the single source in `skills/`:
 .omp/skills/convert-agent  -> ../../skills/convert-agent
 .omp/skills/record-example -> ../../skills/record-example
 .omp/skills/start          -> ../../skills/start
+.omp/skills/roast          -> ../../skills/roast
 .omp/skills/maintenance    -> ../../skills/maintenance
 .omp/skills/import-job     -> ../../skills/import-job
 ```
@@ -184,7 +209,7 @@ Create the links on Windows without admin rights:
 
 ```python
 import _winapi, os
-for name in ("moonlander", "catalog", "convert-agent", "record-example", "start", "maintenance", "import-job"):
+for name in ("moonlander", "catalog", "convert-agent", "record-example", "start", "roast", "maintenance", "import-job"):
     _winapi.CreateJunction(
         os.path.abspath(os.path.join("skills", name)),
         os.path.abspath(os.path.join(".omp", "skills", name)),
@@ -200,6 +225,7 @@ To make a skill available in every OMP session, use `moonlander install --agent 
 <project>/
   skills/
     start/SKILL.md
+    roast/SKILL.md
     maintenance/SKILL.md
     import-job/SKILL.md
   scripts/

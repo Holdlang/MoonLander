@@ -64,7 +64,9 @@ Then ask:
    after the other (sequential)? If multi-model is off (or the agent template does not
    support subagents), do not ask these.
 8. After the first iteration, quiz the user about the project more in-depth? (yes/no)
-9. Job-specific questions **only from the `list questions` output for the selected
+9. After the plan is created, run the `roast` skill to technically review `plan.md`?
+   (yes/no). This is a selectable planning option; record it with `--roast yes|no`.
+10. Job-specific questions **only from the `list questions` output for the selected
    job(s)**. Do not invent questions or copy questions from unselected jobs (for
    example, a Rust Developer must never be asked Web Frontend's framework/styling
    questions). Jobs may inherit from parent jobs; `list questions` returns the merged
@@ -90,6 +92,7 @@ moonlander configure --project . \
   --job Category/JobType [--job Category/JobType ...] \
   --multi-model yes --models "model-a,model-b" --mode parallel|sequential \
   --quiz yes|no \
+  --roast yes|no \
   --answer extensions=lean-testing \
   --answer language=rust --answer testing=thorough --answer formal_verification=no --answer git_target=local
 ```
@@ -132,8 +135,14 @@ generated project. Stop once the planning artifacts below exist.
   question ideas from `comparison.md` and each `iterations/<model>.md` (`## Open
   questions for the user`, `## Risks`, disagreements with the base). Ask the user,
   then fold the answers into `plan.md`.
+- `roast: true` → after the plan is complete (and after the quiz when `quiz: true`),
+  run the `roast` skill on `plan.md` and write `roast.md` with findings and user
+  decisions. Do not modify `plan.md` unless the user accepts a finding and asks for
+  the fix.
 - Record job answers (`git_target`, `remote_url`, `testing`, `formal_verification`,
   `language`, `language_other`, ...) in `plan.md` and `rules.md` as instructions for the
   worker agent. Do NOT execute them in MoonLander: the worker agent does `git init` +
   commit/push, test scaffolding, Lean project setup and toolchain selection.
-- Never fabricate results; mark unverified claims as inference.
+ - Never fabricate results; mark unverified claims as inference.
+- After the planning handoff, the user can run the `roast` skill to technically review
+  `plan.md`; roast records findings and user decisions in `roast.md`.

@@ -13,7 +13,7 @@ from ml_templates import AgentTemplate
 # Project-scoped skills are copied into generated projects by `moonlander new`.
 # They depend on that project's .moonlander.json, rules, and scripts, so installing
 # them globally would leave them without their required project files.
-PROJECT_ONLY_SKILLS = frozenset({"start", "maintenance", "import-job"})
+PROJECT_ONLY_SKILLS = frozenset({"start", "roast", "maintenance", "import-job"})
 
 
 def agent_skills_dir(

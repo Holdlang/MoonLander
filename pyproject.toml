@@ -59,4 +59,5 @@ py-modules = [
 "share/moonlander/skills/maintenance" = ["skills/maintenance/SKILL.md"]
 "share/moonlander/skills/moonlander" = ["skills/moonlander/SKILL.md"]
 "share/moonlander/skills/record-example" = ["skills/record-example/SKILL.md"]
+"share/moonlander/skills/roast" = ["skills/roast/SKILL.md"]
 "share/moonlander/skills/start" = ["skills/start/SKILL.md"]

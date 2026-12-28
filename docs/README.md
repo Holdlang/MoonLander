@@ -20,7 +20,7 @@ skills, a category-organized job definition, and an execution runbook.
 | [Templates](templates.md) | Agent templates, job templates, rules seed, placeholders |
 | [Job questions](job-questions.md) | Asking job-specific questions (language, testing, Lean, git, ...) |
 | [CLI reference](cli-reference.md) | Every command and flag |
-| [Skills](skills.md) | The `moonlander`, `catalog`, `convert-agent`, `record-example`, `start`, `maintenance`, and `import-job` skills |
+| [Skills](skills.md) | The `moonlander`, `catalog`, `convert-agent`, `record-example`, `start`, `roast`, `maintenance`, and `import-job` skills |
 | [Examples](../examples/README.md) | Recorded walkthroughs of MoonLander in use (e.g. The Raven) |
 | [Maintenance](maintenance.md) | Mining logs and promoting patterns to rules/skills |
 | [Importing jobs](importing-jobs.md) | Importing job definitions from external agent projects |
@@ -32,7 +32,7 @@ templates/agents/   per-agent md templates (general.md fallback, omp.md, claude.
 templates/jobs/     <Category>/<JobType>.md job step templates (+ job-specific questions)
 templates/extensions/ <Name>.md optional job extensions (flat, not listed as jobs)
 templates/rules/    base rules.md seed
-skills/             MoonLander skill set (moonlander, catalog, convert-agent, record-example, start, maintenance, import-job)
+skills/             MoonLander skill set (moonlander, catalog, convert-agent, record-example, start, roast, maintenance, import-job)
 examples/           recorded Markdown walkthroughs shared in git (optional images/)
 scripts/            released Python scripts (stdlib only, Python 3.11+); `pyproject.toml` installs `moonlander`
 temp/               local scratch, release checklist, and generated experiments (ignored)

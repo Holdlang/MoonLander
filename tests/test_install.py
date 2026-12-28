@@ -67,6 +67,7 @@ def test_install_default_skips_project_only_skills(repo_root: Path, tmp_path: Pa
     assert (project / ".omp" / "skills" / "convert-agent" / "SKILL.md").is_file()
     assert (project / ".omp" / "skills" / "record-example" / "SKILL.md").is_file()
     assert not (project / ".omp" / "skills" / "start").exists()
+    assert not (project / ".omp" / "skills" / "roast").exists()
     assert not (project / ".omp" / "skills" / "maintenance").exists()
     assert not (project / ".omp" / "skills" / "import-job").exists()
     assert "Installed 4 skill(s)" in capsys.readouterr().out
@@ -175,6 +176,7 @@ def test_hermes_and_opencode_projects(repo_root: Path, tmp_path: Path):
         assert (proj / guide).is_file()
         assert (proj / rules).is_file()
         assert (proj / skills / "start" / "SKILL.md").is_file()
+        assert (proj / skills / "roast" / "SKILL.md").is_file()
         assert (proj / skills / "maintenance" / "SKILL.md").is_file()
         assert (proj / skills / "import-job" / "SKILL.md").is_file()
         manifest = json.loads((proj / ".moonlander.json").read_text(encoding="utf-8"))

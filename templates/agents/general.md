@@ -21,8 +21,9 @@ install:
 {{job_answers_block}}
 {{project_state}}## Working agreement
 - Follow `{{rules_ref}}`. {{job_steps_line}}
-- Check `{{skills_dir}}/` for a relevant skill before improvising (`moonlander`, `catalog`, `start`, `maintenance`, `import-job`).
+- Check `{{skills_dir}}/` for a relevant skill before improvising (`moonlander`, `catalog`, `start`, `roast`, `maintenance`, `import-job`).
 - To execute this project's existing plan/job, use the `start` skill.
+- To technically review the plan, use the `roast` skill.
 - Keep changes scoped to the task; do not rewrite unrelated code.
 - Verify before claiming done: run the checks that cover the change.
 - Never fabricate output; mark unverified claims as inference.

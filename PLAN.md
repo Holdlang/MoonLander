@@ -25,6 +25,7 @@ MoonLander/
     catalog/SKILL.md        # list agents, job categories, jobs and their questions
     convert-agent/SKILL.md  # convert a project to another agent template
     start/SKILL.md          # copied into every generated project (start/resume project)
+    roast/SKILL.md          # copied into every generated project (technical plan review)
     maintenance/SKILL.md    # copied into every generated project
     import-job/SKILL.md     # copied into every generated project (also usable by MoonLander itself)
   scripts/                  # RELEASED scripts: shipped with the skill, copied where needed
@@ -152,9 +153,10 @@ Order, each skipped if given via flag:
 | 5 | Which models? (comma list) — only if #4 yes | `--models a,b` |
 | 6 | Parallel or sequential? — only if #4 yes (sequential passes each model the previous outputs) | `--mode parallel\|sequential` |
 | 7 | After the first iteration, quiz you more in-depth? | `--quiz yes\|no` |
-| 8 | Job type (category/job id, or `none` for now) | `--job Category/JobType` |
-| 9 | Agent template id | `--agent` |
-| 10 | Job-specific questions from the job template (see §2) | `--answer key=value`, `--answers-json` |
+| 8 | After the plan is created, run the roast skill? | `--roast yes\|no` |
+| 9 | Job type (category/job id, or `none` for now) | `--job Category/JobType` |
+| 10 | Agent template id | `--agent` |
+| 11 | Job-specific questions from the job template (see §2) | `--answer key=value`, `--answers-json` |
 
 Non-interactive when all needed answers are flagged; `--yes` accepts defaults for the
 rest. If stdin is a TTY with no input (EOF, e.g. inside an agent), prompts fall back to
@@ -170,12 +172,14 @@ defaults instead of crashing. Manifest `.moonlander.json` records all answers.
   .omp/RULES.md               # OMP rules file; maintenance appends here (or to .omp/skills)
   .omp/skills/
     start/SKILL.md            # OMP skill dir (skills_dir)
+    roast/SKILL.md
     maintenance/SKILL.md
     import-job/SKILL.md
   .claude/CLAUDE.md           # Claude layout: project memory file
   .claude/rules/rules.md      # Claude rules (loaded from .claude/rules/)
   .claude/skills/
     start/SKILL.md            # Claude skill dir (skills_dir)
+    roast/SKILL.md
     maintenance/SKILL.md
     import-job/SKILL.md
   AGENTS.md                   # general layout: rendered agent template
@@ -183,6 +187,7 @@ defaults instead of crashing. Manifest `.moonlander.json` records all answers.
   jobs/<Category>/<JobType>.md# rendered job steps (category dir created)
   skills/
     start/SKILL.md            # general skill dir (skills_dir)
+    roast/SKILL.md
     maintenance/SKILL.md
     import-job/SKILL.md
   scripts/                    # copied ml_common.py, ml_maintenance.py, ml_import_job.py
@@ -193,6 +198,7 @@ defaults instead of crashing. Manifest `.moonlander.json` records all answers.
   comparison.md               # criteria matrix: base vs each model
   merge-report.md             # what each model added to the base; adopted/rejected; what changed
   questions.md                # quiz after the merge (when quiz=yes), ideas from iterations/comparison; answers folded into plan.md
+  roast.md                    # technical plan review after plan/quiz (when roast=yes)
   logs/                       # maintenance mining input (agent transcripts / notes)
 ```
 
@@ -200,7 +206,7 @@ defaults instead of crashing. Manifest `.moonlander.json` records all answers.
 
 Scripts are deterministic only (no API keys, no network):
 - `ml_scaffold` renders templates, creates dirs, writes manifest, prints the next-step
-  runbook (`research` / `draft` / `spawn subagents` / `quiz` prompts) to stdout.
+  runbook (`research` / `draft` / `spawn subagents` / `quiz` / `roast` prompts) to stdout.
 - LLM work (research, drafting, multi-model spawn, comparison, quiz) is driven by
   `skills/moonlander/SKILL.md`, which reads the manifest/runbook and uses the host
   agent's own tools. Multi-model spawning uses the agent's subagent mechanism; the
@@ -251,7 +257,7 @@ Scripts are deterministic only (no API keys, no network):
 - No model SDKs; multi-model is host-agent subagents.
 - YAML front-matter parser is intentionally minimal (no dependency on PyYAML).
 - `temp/` is local scratch and is ignored entirely.
-- Generated projects receive copies of `skills/{start,maintenance,import-job}/SKILL.md`
+- Generated projects receive copies of `skills/{start,roast,maintenance,import-job}/SKILL.md`
   and the scripts they need in `<project>/scripts/` (`ml_common.py`, `ml_maintenance.py`,
   `ml_import_job.py`), so start/maintenance/import run standalone.
 - `general.md` has `supports_subagents: false`; `omp.md`/`claude.md` have `true`.

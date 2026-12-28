@@ -29,8 +29,9 @@ install:
 
 ## Working agreement
 - Follow `{{rules_ref}}`. {{job_steps_line}}
-- Check `{{skills_dir}}/` for a relevant skill before improvising (`moonlander`, `catalog`, `start`, `maintenance`, `import-job`).
+- Check `{{skills_dir}}/` for a relevant skill before improvising (`moonlander`, `catalog`, `start`, `roast`, `maintenance`, `import-job`).
 - To execute this project's existing plan/job, use the `start` skill (ask for `start` or invoke the skill tool).
+- To technically review the plan, use the `roast` skill (ask for `roast` or invoke the skill tool).
 - Keep changes scoped to the task; do not rewrite unrelated code.
 - Never fabricate output; mark unverified claims as inference.
 - When `research.md` exists, use it instead of guessing facts about the topic.
